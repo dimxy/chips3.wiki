@@ -10,12 +10,13 @@ As an example of the new opcode a dice betting rpc has been made.
 
 ### Dice RPC description 
 The dice sample using OP_EVALTXRULES opcode allows to make bets against the house with specified odds and claim the win.
-To randomise wins/loss both the house and bettor should provide hashed entropies (which combined will create a random)
+To randomise wins/loss both the house and bettor should provide hashed entropies (which when combined will create the random). Later both should reveal the original entropy values which will be checked by the validation code.
 The validation for wins/loss is placed into dicefund and dicebet output
 The dice rpc  calls:<br>
 * `dicefund mypk bettorpk hentropy amount`   - house funds bet
-* `dicebet mypk housepk hentropy amount win:loss`    - bettor makes her bet and sets win:loss
-* `diceclaim h|b mypk entropy-house entropy-bet utxo-house utxo-bet`  - house or bettor claims the win and should receive back own funds and the counterparty funds in win/loss ratio (if he won indeed). To claim as the house pass 'h', to claim as the bettor pass 'b' char.<br>
+* `dicebet mypk housepk hentropy amount win:loss`    - bettor makes her bet and sets win:loss ratio. hentropy must be a uint256 value as hex string (64 hex chars)
+* `diceclaim h|b mypk entropy-house entropy-bet utxo-house utxo-bet`  - house or bettor claims the win and should receive back their own funds and the partner's funds in win/loss ratio (if he has won indeed). To claim as the house pass 'h', to claim as the bettor pass 'b' char. If you are not the winner diceclaim would return error
+* `dicehentropy entropy-hex` helper to get hash from an entropy value. Entropy value must be uint256 in hex (64 hex chars) <br>
 
 ### Running CHIPS testnet node and using dice RPC
 Steps:<br>
@@ -31,3 +32,5 @@ Obtain two pubkeys from the addresses in your node wallet with command `chips-cl
 Open test/testdice.py with a editor and change variables housepk and bettorpk to your pubkeys.<br>
 Save and run the test with `python3 ./testdice.py`<br>
 You may play with other params like odds in the test code
+
+More info about the implementation is here [Extension of consensus with DSL language](https://github.com/dimxy/komodo/wiki/Extension-of-consensus-with-DSL-language-with-access-to-transaction-properties-and-chain-objects)

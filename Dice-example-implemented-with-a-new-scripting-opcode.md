@@ -36,4 +36,4 @@ Steps:<br>
 A good return of the testdice.py looks like `claimed from bettor: 1.9999 claimed from house: 0.02`. 
 You may play with other params like odds in the test code.
 
-Also, more info about the implementation is here [Extension of consensus with DSL language](https://github.com/dimxy/komodo/wiki/Extension-of-consensus-with-DSL-language-with-access-to-transaction-properties-and-chain-objects).
+Also, more info about the consensus on-chain code ideas and implementation is here [Extension of consensus with DSL language](https://github.com/dimxy/komodo/wiki/Extension-of-consensus-with-DSL-language-with-access-to-transaction-properties-and-chain-objects).

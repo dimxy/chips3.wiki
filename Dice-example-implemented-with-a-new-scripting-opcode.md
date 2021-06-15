@@ -31,8 +31,9 @@ You need python3 package and python json lib installed to run the test.<br>
 Steps:<br>
 * Obtain two pubkeys from the addresses in your node wallet with command `chips-cli -testnet validadateaddress address`.<br>
 * Open test/testdice.py with a editor and change variables housepk and bettorpk to your pubkeys.<br>
-* Save and run the test with `python3 ./testdice.py`<br>
+* Save and run the test with command `python3 ./testdice.py`.
+
 A good return of the testdice.py looks like `claimed from bettor: 1.9999 claimed from house: 0.02`. 
 You may play with other params like odds in the test code.
 
-More info about the implementation is here [Extension of consensus with DSL language](https://github.com/dimxy/komodo/wiki/Extension-of-consensus-with-DSL-language-with-access-to-transaction-properties-and-chain-objects)
+Also, more info about the implementation is here [Extension of consensus with DSL language](https://github.com/dimxy/komodo/wiki/Extension-of-consensus-with-DSL-language-with-access-to-transaction-properties-and-chain-objects).

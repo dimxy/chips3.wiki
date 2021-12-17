@@ -5,12 +5,13 @@ EvalTokens sample:
 ```
 // EvalTokens:
 createCount = 0
+tokenDecodeParams = "S:funcid,H:tokenid"
 createParams = None
 // check if token create
 FOR (vout : _evaTx.vouts) {
     IF (vout.scriptPubKey.isCC)  {
         evalToken = vout.scriptPubKey.condition.findEval(_ThisEvalId)
-        createParams = DecodeScript(evalToken.params, "S:funcid,B:creatorpk")
+        createParams = DecodeScript(evalToken.params, tokenDecodeParams)
         IF (createParams.funcid == 'create')  {
             createCount = createCount + 1
             IF (createCount > 1) 
@@ -37,11 +38,11 @@ IF (createCount > 0)
 
 
 tokenid = None
-prevOutput = _evaTx.vin[_nIn].GetTransaction(_evaTx.vin[_nIn].hash).vout[_evaTx.vin[_nIn].n]
-IF (DecodeScript(prevOutput.scriptPubKey.condition.findEval(_ThisEvalId).params, "S:funcid").funcid == 'create') 
+prevOutput = GetTransaction(_evaTx.vin[_nIn].hash).vout[_evaTx.vin[_nIn].n]
+IF (DecodeScript(prevOutput.scriptPubKey.condition.findEval(_ThisEvalId).params, tokenDecodeParams).funcid == 'create') 
     tokenid = _evaTx.vin[_nIn].hash
 ELSE 
-    tokenid = DecodeScript(prevOutput.scriptPubKey.condition.findEval(_ThisEvalId).params, S:funcid,H:tokenid").tokenid
+    tokenid = DecodeScript(prevOutput.scriptPubKey.condition.findEval(_ThisEvalId).params, tokenDecodeParams).tokenid
 IF (!tokenid) 
     Exit(false, "empty tokenid in prev output")
 
@@ -117,11 +118,11 @@ IF (askOutput && askParams.funcid == 'createask')
         Exit(false, "ask create cannot have eval ask inputs") 
 }
 
-prevTx = _evaTx.vin[_nIn].GetTransaction(_evaTx.vin[_nIn].hash)
+prevTx = GetTransaction(_evaTx.vin[_nIn].hash)
 prevOutput = prevTx.vout[_evaTx.vin[_nIn].n]
-prevOpreturn = prevTx.vout[prevTx.vout.len-1]
+prevOpReturn = prevTx.vout[prevTx.vout.len-1]
 
-prevAskParams = DecodeOpReturn(prevOpreturn, askDecodeParams)
+prevAskParams = DecodeOpReturn(prevOpReturn, askDecodeParams)
 IF (prevAskParams.funcid != 'fillask' && prevAskParams.funcid != 'createask') 
     Exit(False, 'invalid previous funcid')
 
@@ -129,7 +130,7 @@ IF (prevAskParams.funcid != 'fillask' && prevAskParams.funcid != 'createask')
 normalCreatorAmount = 0
 FOR (vout : _evaTx.vouts) {
     IF (!vout.scriptPubKey.isCC)
-        IF (GetScriptAddreess(vout.scriptPubKey) == GetScriptAddress(GetScriptForRawPubKey(askParams.creatorpk)))
+        IF (GetScriptAddress(vout.scriptPubKey) == GetScriptAddress(GetScriptForRawPubKey(askParams.creatorpk)))
             normalCreatorAmount += normalCreatorAmount + vout.nValue
 }
 
@@ -164,7 +165,7 @@ ELSE
         tokenSelfAmount = 0
         FOR (vout : _evaTx.vouts) {
             IF (vout.scriptPubKey.isCC)
-                IF (GetScriptAddreess(vout.scriptPubKey) == tokenSelfAddress && askParams.tokenid != DecodeScript(vout.scriptPubKey.condition.findEval(EVAL_TOKEN).params, tokenDecodeParams).tokenid)
+                IF (GetScriptAddress(vout.scriptPubKey) == tokenSelfAddress && askParams.tokenid != DecodeScript(vout.scriptPubKey.condition.findEval(EVAL_TOKEN).params, tokenDecodeParams).tokenid)
                     tokenSelfAmount += tokenSelfAmount + vout.nValue
         }
         Exit(tokenSelfAmount == prevOutput.nAmount, "invalid token amount paid to ask creator for cancel")
@@ -172,5 +173,5 @@ ELSE
     ELSE 
         Exit(False, "invalid ask operation") 
 }
-Exit(normalCreatorAmount >= mustPaidAmount, "invalid normal amout paid to ask creator")  
+Exit(normalCreatorAmount >= mustPaidAmount, "invalid normal amount paid to ask creator")  
 ```

@@ -117,9 +117,6 @@ IF (askOutput && askParams.funcid == 'createask')
         Exit(false, "ask create cannot have eval ask inputs") 
 }
 
-//IF (!_evaTx.vin[_nIn]scriptSig.fulfilment.findEval(EVAL_TOKEN))
-//     Exit(False, "eval ask must spend token input")  // instead need check prev condition == next condition 
-
 prevTx = _evaTx.vin[_nIn].GetTransaction(_evaTx.vin[_nIn].hash)
 prevOutput = prevTx.vout[_evaTx.vin[_nIn].n]
 prevOpreturn = prevTx.vout[prevTx.vout.len-1]

@@ -5,10 +5,10 @@ EvalTokens sample:
 ```
 // EvalTokens:
 createCount = 0
-tokenDecodeParams = "S:funcid,H:tokenid"
+tokenDecodeParams = "funcid:S,tokenid:H"
 createParams = None
 // check if token create
-FOR (vout : _evaTx.vouts) {
+FOR (vout : _evaTx.vout) {
     IF (vout.scriptPubKey.isCC)  {
         evalToken = vout.scriptPubKey.condition.findEval(_ThisEvalId)
         createParams = DecodeScript(evalToken.params, tokenDecodeParams)
@@ -23,7 +23,7 @@ FOR (vout : _evaTx.vouts) {
 IF (createCount > 0)
 {
     hasTokenVins = false
-    FOR (vin : _evaTx.vins) {
+    FOR (vin : _evaTx.vin) {
         IF (vin.scriptSig.isCC)  {
             IF (!IsEmpty(vin.scriptSig.fulfilment.findEval(_ThisEvalId)))
                 hasTokenVins = true
@@ -48,7 +48,7 @@ IF (!tokenid)
 
 // check if token inputs == outputs for this tokenid:
 inputs = 0
-FOR (vin : _evaTx.vins) {
+FOR (vin : _evaTx.vin) {
     IF (vin.scriptSig.isCC)  {
         evalToken = vin.scriptSig.fulfilment.findEval(_ThisEvalId)
         tokenParams = DecodeScript(evalToken.params(tokenDecodeParams).funcid == 'transfer')
@@ -58,7 +58,7 @@ FOR (vin : _evaTx.vins) {
 }
 
 outputs = 0
-FOR (vout : _evaTx.vouts) {
+FOR (vout : _evaTx.vout) {
     IF (vout.scriptPubKey.isCC)  {    
         evalToken = vout.scriptPubKey.condition.findEval(_ThisEvalId)
         tokenParams = DecodeScript(evalToken.params(tokenDecodeParams).funcid == 'transfer')
@@ -78,9 +78,9 @@ EvalAsk sample: lock tokens and unlock if the price set is paid (fill ask), part
 // EvalAsk:
 askCount = 0
 askOutput = None
-askDecodeParams = "S:funcid,H:tokenid,B:creatorpk,V:price"
-tokenDecodeParams = "S:funcid,H:tokenid"
-FOR (vout : _evaTx.vouts) {
+askDecodeParams = "funcid:S,tokenid:H,creatorpk:B,price:V"
+tokenDecodeParams = "funcid:S,tokenid:H"
+FOR (vout : _evaTx.vout) {
     IF (vout.scriptPubKey.isCC)  {    
         IF (vout.scriptPubKey.condition.findEval(_ThisEvalId))   {
             askCount = askCount + 1
@@ -105,7 +105,7 @@ IF (askOutput && askParams.funcid == 'createask')
         Exit(false, "no inputs signed by creator") 
 
     hasMyCCVins = false
-    FOR (vin : _evaTx.vins) {
+    FOR (vin : _evaTx.vin) {
         IF (vin.scriptSig.isCC)  {
             IF (!IsEmpty(vin.scriptSig.fulfilment.findEval(_ThisEvalId)))
                 hasMyCCVins = true
@@ -128,7 +128,7 @@ IF (prevAskParams.funcid != 'fillask' && prevAskParams.funcid != 'createask')
 
 // get normal spending
 normalCreatorAmount = 0
-FOR (vout : _evaTx.vouts) {
+FOR (vout : _evaTx.vout) {
     IF (!vout.scriptPubKey.isCC)
         IF (GetScriptAddress(vout.scriptPubKey) == GetScriptAddress(GetScriptForRawPubKey(askParams.creatorpk)))
             normalCreatorAmount += normalCreatorAmount + vout.nValue
@@ -163,7 +163,7 @@ ELSE
     ELSE IF (askParams.funcid == 'cancelask') {
         tokenSelfAddress = GetScriptAddress(MakeCC1of2Vout(EVAL_TOKEN, askParams.creatorpk, 0)))
         tokenSelfAmount = 0
-        FOR (vout : _evaTx.vouts) {
+        FOR (vout : _evaTx.vout) {
             IF (vout.scriptPubKey.isCC)
                 IF (GetScriptAddress(vout.scriptPubKey) == tokenSelfAddress && askParams.tokenid != DecodeScript(vout.scriptPubKey.condition.findEval(EVAL_TOKEN).params, tokenDecodeParams).tokenid)
                     tokenSelfAmount += tokenSelfAmount + vout.nValue

@@ -36,6 +36,8 @@ IF (createCount > 0)
     Exit(true)
 }    
 
+IF (_nIn < 0) 
+    Exit(False, "no cc inputs")
 
 tokenid = None
 prevOutput = GetTransaction(_evaTx.vin[_nIn].hash).vout[_evaTx.vin[_nIn].n]
@@ -102,7 +104,7 @@ IF (askOutput && askParams.funcid == 'createask')
     IF (askParams.price <= 0)
         Exit(False, "invalid price in ask create output)
     IF (TotalPubKeyNormalInputs(_evaTx, askParams.creatorpk) <= 0)
-        Exit(false, "no inputs signed by creator") 
+        Exit(false, "no inputs signed by ask creator") 
 
     hasMyCCVins = false
     FOR (vin : _evaTx.vin) {
@@ -111,12 +113,12 @@ IF (askOutput && askParams.funcid == 'createask')
                 hasMyCCVins = true
         }
     } 
-
-    IF (!hasMyCCVins) 
-        Exit(true)
-    ELSE 
+    IF (hasMyCCVins)        
         Exit(false, "ask create cannot have eval ask inputs") 
+    Exit(True)
 }
+IF (_nIn < 0) 
+    Exit(False, "no cc inputs")
 
 prevTx = GetTransaction(_evaTx.vin[_nIn].hash)
 prevOutput = prevTx.vout[_evaTx.vin[_nIn].n]

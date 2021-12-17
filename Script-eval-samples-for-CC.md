@@ -1,4 +1,4 @@
-Samples of evals written in the script updated for cryptoconditions support
+Samples of evals written in script updated for cryptoconditions support
 Eval script are supposed to store in transactions and referred by txids
 
 EvalTokens sample:

@@ -51,7 +51,7 @@ inputs = 0
 FOR (vin : _evaTx.vins) {
     IF (vin.scriptSig.isCC)  {
         evalToken = vin.scriptSig.fulfilment.findEval(_ThisEvalId)
-        tokenParams = DecodeScript(evalToken.params("S:funcid,H:tokenid").funcid == 'transfer')
+        tokenParams = DecodeScript(evalToken.params(tokenDecodeParams).funcid == 'transfer')
         IF (tokenParams.tokenid == tokenid)
             inputs = inputs + GetTransaction(vin.hash).vout[vin.n].nValue
     }
@@ -61,7 +61,7 @@ outputs = 0
 FOR (vout : _evaTx.vouts) {
     IF (vout.scriptPubKey.isCC)  {    
         evalToken = vout.scriptPubKey.condition.findEval(_ThisEvalId)
-        tokenParams = DecodeScript(evalToken.params("S:funcid,H:tokenid").funcid == 'transfer')
+        tokenParams = DecodeScript(evalToken.params(tokenDecodeParams).funcid == 'transfer')
         IF (tokenParams.funcid == 'transfer')  {
             IF (tokenParams.tokenid == tokenid)
                 outputs = outputs + vout.nValue

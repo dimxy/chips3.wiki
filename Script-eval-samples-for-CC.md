@@ -1,5 +1,5 @@
-Samples of evals written in script updated for cryptoconditions support.
-Eval scripts are supposed to store in transactions opreturn and referred by their txids in cryptoconditions
+Samples of evals written in 'txrules' script extension language adapted for cryptoconditions support.
+Eval scripts are stored in an opreturn output of dedicated transactions and referred by their txids in the eval condition.
 
 ### EvalTokens 
 EvalTokens sample validates token creation and token transfer transactions providing creation is done properly and the token balance is correct

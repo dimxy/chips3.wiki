@@ -75,7 +75,8 @@ FOR (vout : _evaTx.vout) {
 Exit(inputs > 0 && inputs == outputs, "not balanced or empty token amount")
 ```
 
-EvalAsk sample: lock tokens and unlock if the price set is paid (fill ask), partial fill ask and cancel ask are supported
+EvalAsk sample: lock tokens and unlock if the price set is paid (fill ask), partial fill ask and cancel ask are supported.
+This eval works in combination with EvalTokens eval and must be added together as 2of2 conditions.
 ```
 // EvalAsk:
 askCount = 0

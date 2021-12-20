@@ -1,8 +1,8 @@
 Samples of evals written in script updated for cryptoconditions support.
 Eval scripts are supposed to store in transactions opreturn and referred by their txids in cryptoconditions
 
-EvalTokens# 
-EvalTokens sample validated token creation transaction and token transfer transaction providing the token balance is correct.
+### EvalTokens 
+EvalTokens sample validates token creation and token transfer transactions providing creation is done properly and the token balance is correct
 ```
 // EvalTokens:
 createCount = 0
@@ -76,9 +76,9 @@ FOR (vout : _evaTx.vout) {
 Exit(inputs > 0 && inputs == outputs, "not balanced or empty token amount")
 ```
 
-EvalAsk# 
+### EvalAsk
 EvalAsk sample: lock tokens and unlock if the price set is paid (fill ask), partial fill ask and cancel ask are supported.
-This eval works in combination with EvalTokens eval and must be added together as 2of2 conditions.
+This eval works in combination with EvalTokens eval and must be added together as 2of2 conditions
 ```
 // EvalAsk:
 askCount = 0
